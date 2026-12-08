@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About | Qi Feng</title>
+<meta name="description" content="Qi Feng, MSc Urban Spatial Science student at UCL. Spatial analysis, cartography, Blender terrain modelling and 3D printing.">
+<script>try{if(sessionStorage.getItem('qf-go'))document.documentElement.classList.add('arriving')}catch(e){}</script>
+<style>html.arriving body::after{content:"";position:fixed;inset:0;background:#f3ec8e;z-index:9998}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111311'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='17' text-anchor='middle' fill='%23f3ec8e'%3EQF%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-variable.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("assets/fonts/source-serif-4-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("assets/fonts/source-serif-4-normal.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/ibm-plex-mono-latin-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+
+/* Layout: an editorial index. Huge condensed grotesk set against italic serif, hairline rules,
+   one pale-yellow band for the stage and awards table, a fixed micro-bar along the bottom. */
+:root{
+  --paper:#ebeae2;
+  --paper-2:#e2e1d8;
+  --ink:#111311;
+  --ink-2:#5d5f57;
+  --line:rgba(17,19,17,.2);
+  --sun:#f3ec8e;
+  --display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4","Noto Serif SC","Songti SC",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --pad:max(16px,env(safe-area-inset-left,0px));
+  --padr:max(16px,env(safe-area-inset-right,0px));
+  --gut:clamp(16px,4vw,72px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.45;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--sun);color:var(--ink)}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;text-transform:none}
+.ghost{display:block;color:var(--ink-2);opacity:.75}
+
+
+/* ---------- top bar ---------- */
+.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) 14px max(var(--gut),env(safe-area-inset-left,0px));
+  mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top a,.top button{pointer-events:auto}
+.mark{font-weight:850;font-stretch:80%;font-size:22px;letter-spacing:-.03em;text-decoration:none;line-height:1}
+.mark sup{font-size:10px;font-weight:500;margin-left:2px}
+.mbtn{position:fixed;z-index:40;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));width:38px;height:26px;border:0;border-radius:3px;background:var(--ink);cursor:pointer;transition:transform .3s var(--ease);box-shadow:0 0 0 1px rgba(235,234,226,.25)}
+.mbtn:hover{transform:scale(1.06)}
+.mbtn i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--sun);transition:transform .4s var(--ease),top .4s var(--ease)}
+.mbtn i:first-child{top:10px}.mbtn i:last-child{top:15px}
+.mbtn[aria-expanded=true] i:first-child{top:12.5px;transform:rotate(45deg)}
+.mbtn[aria-expanded=true] i:last-child{top:12.5px;transform:rotate(-45deg)}
+.pop{position:fixed;z-index:39;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border-radius:5px;padding:12px 12px 40px;min-width:min(250px,calc(100vw - 32px));
+  display:grid;justify-items:end;gap:2px;transform-origin:100% 100%;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .25s,visibility 0s .45s}
+.pop.on{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .2s,visibility 0s}
+.pop a{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.025em;line-height:1.1;text-decoration:none;padding:2px 10px;border-radius:3px;transition:background .2s,color .2s}
+.pop a:hover,.pop a:focus-visible,.pop a.hot{background:var(--sun);color:var(--ink)}
+.pop .sub{color:#9c9d95;margin-top:10px}
+
+/* ---------- bottom micro bar ---------- */
+.micro{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;
+  padding:9px max(var(--gut),env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px));
+  mix-blend-mode:difference;color:#fff;pointer-events:none;font-variant-numeric:tabular-nums}
+.micro a{pointer-events:auto;text-decoration:none}
+.micro a:hover{text-decoration:underline}
+.micro span+span::before,.micro a+a::before{content:"|";margin:0 10px;opacity:.5}
+.micro .r{display:flex}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;padding-bottom:clamp(40px,7vh,80px)}
+/* background film: a city at night, inverted so its lights read like a dot map on paper */
+.hbg{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;background:var(--paper)}
+.hbg video{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:invert(1) grayscale(1) contrast(1.6) brightness(1.05);
+  mix-blend-mode:multiply;opacity:0;transition:opacity 2.4s var(--ease);animation:hbgdrift 36s ease-in-out infinite alternate}
+.hbg video.on{opacity:.42}
+.hbg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 85% 20%,rgba(243,236,142,.35),transparent 60%),
+  linear-gradient(to bottom,rgba(235,234,226,.6) 0%,rgba(235,234,226,0) 30%,rgba(235,234,226,0) 70%,var(--paper) 100%)}
+@media (max-width:760px){.hbg video{object-position:50% 75%;filter:invert(1) grayscale(1) contrast(1.25) brightness(.92)}.hbg video.on{opacity:.5}}
+@keyframes hbgdrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(1.5%,-1%,0)}}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,4vh,48px)}
+.meta .coords{text-align:right}
+.big{margin:0;font-weight:850;font-stretch:76%;text-transform:uppercase;letter-spacing:-.035em;line-height:.84;font-size:clamp(54px,12.4vw,220px)}
+.big .ln{display:flex;align-items:baseline;gap:.18em;white-space:nowrap}
+.big .ln.i1{padding-left:12vw}
+.big .ln.i2{padding-left:30vw}
+.big .it{font-size:.62em;font-weight:400;letter-spacing:-.02em}
+.big .sym{font-weight:400;font-size:.5em;transform:translateY(-.32em);display:inline-block}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(24px,5vh,56px);flex-wrap:wrap}
+.hero-foot p{margin:0;max-width:30rem;font-size:clamp(17px,1.4vw,21px);line-height:1.35;text-wrap:balance}
+.zh{font-family:var(--serif);letter-spacing:.2em}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--ink);text-decoration:none;border:0;border-radius:3px;padding:11px 16px;cursor:pointer;
+  font-size:14px;font-weight:600;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--sun)}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.ink:hover{background:var(--sun);color:var(--ink)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ---------- reel ---------- */
+.reel{padding-bottom:clamp(80px,14vh,160px)}
+.reel-frame{position:relative;margin:0 auto;width:var(--w,62%);max-width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--ink);border-radius:var(--r,4px);cursor:none}
+.reel-frame video{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.12))}
+.reel-cap{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;color:#fff;pointer-events:none;gap:12px}
+.chip{position:fixed;z-index:25;left:0;top:0;pointer-events:none;background:var(--sun);color:var(--ink);border-radius:40px;padding:10px 16px;
+  display:flex;gap:8px;align-items:center;transform:translate(-50%,-50%) scale(0);transition:transform .3s var(--ease)}
+.chip.on{transform:translate(-50%,-50%) scale(1)}
+.chip i{width:7px;height:7px;border-radius:50%;background:#d6301c}
+.reel-play{display:none}
+
+/* ---------- section heads ---------- */
+.sec{padding-top:clamp(90px,14vh,170px);padding-bottom:clamp(60px,10vh,120px)}
+.head{display:flex;align-items:baseline;gap:.25em;margin:0 0 clamp(28px,5vh,56px);font-weight:850;font-stretch:76%;text-transform:uppercase;letter-spacing:-.035em;line-height:.85;font-size:clamp(54px,10vw,170px);flex-wrap:wrap}
+.head .it{font-size:.8em;font-weight:400;letter-spacing:-.02em}
+.lab{display:grid;gap:4px;margin-bottom:18px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:start}
+.state{margin:0;font-size:clamp(28px,3.25vw,54px);line-height:1.04;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.state .w{opacity:var(--o,1);transition:opacity .2s linear}
+.state em{font-family:var(--serif);font-weight:400}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+.skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.5}
+.about .cta{grid-column:2;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- process ---------- */
+.steps{display:grid;gap:clamp(70px,14vh,160px)}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px);align-items:center}
+.step:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.step:nth-child(even) .txt{order:2}
+.step .n{font-weight:850;font-stretch:76%;font-size:clamp(80px,11vw,180px);line-height:.8;letter-spacing:-.04em;margin:0 0 16px;font-variant-numeric:tabular-nums}
+.step h3{margin:0 0 14px;font-size:clamp(30px,3.2vw,52px);line-height:1;letter-spacing:-.03em;font-weight:700;font-stretch:90%;text-wrap:balance}
+.step h3 em{font-family:var(--serif);font-weight:400}
+.step p{margin:0 0 10px;max-width:28rem;color:var(--ink);font-size:17px}
+.step .tools{color:var(--ink-2);margin-top:16px}
+.media{position:relative;padding-bottom:12%}
+.media .main{aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);border-radius:4px}
+.media .main video,.media .main img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--py,0px))}
+.media .card{position:absolute;right:-2%;bottom:0;width:38%;aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--paper);box-shadow:0 22px 50px -18px rgba(17,19,17,.45);transform:translateY(var(--cy,0px))}
+.step:nth-child(even) .media .card{right:auto;left:-2%}
+.media .card img{width:100%;height:100%;object-fit:cover}
+.media figcaption{position:absolute;left:0;top:calc(100% - 12% + 10px);color:var(--ink-2)}
+.step:nth-child(even) .media figcaption{left:auto;right:0}
+.london{margin-top:clamp(70px,12vh,140px);border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.london p{margin:0;font-size:clamp(22px,2.2vw,34px);line-height:1.1;letter-spacing:-.02em;max-width:40rem}
+
+/* ---------- index tables (work, jobs, awards) ---------- */
+.rows{border-top:1px solid var(--ink)}
+.row{border-bottom:1px solid var(--ink)}
+.row>button,.row>.r{all:unset;box-sizing:border-box;width:100%;display:grid;align-items:baseline;gap:16px;padding:18px 10px;cursor:pointer;position:relative;
+  grid-template-columns:3.5rem minmax(0,2.3fr) minmax(0,1.3fr) minmax(0,1.6fr) 4rem;transition:background .25s,color .25s,padding .35s var(--ease)}
+.row>button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.row>button:hover,.row.open>button{background:var(--ink);color:var(--paper);padding-left:18px}
+.row .t{font-size:clamp(20px,2vw,30px);font-weight:650;letter-spacing:-.02em;line-height:1.05}
+.row .yr{text-align:right;font-variant-numeric:tabular-nums}
+.row .tools{color:inherit;opacity:.7}
+.row .det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.row.open .det{grid-template-rows:1fr}
+.det>div{overflow:hidden}
+.det .in{display:grid;grid-template-columns:3.5rem minmax(0,1fr) minmax(0,1fr);gap:16px;padding:20px 10px 28px}
+.det p{margin:0 0 10px;max-width:34rem}
+.det .note{color:var(--ink-2)}
+.det img{border-radius:3px;max-height:260px;width:auto}
+.stat{display:inline-grid;align-content:end;background:var(--sun);border-radius:3px;padding:14px 16px;min-width:180px}
+.stat b{font-weight:850;font-stretch:78%;font-size:54px;line-height:.9;letter-spacing:-.03em}
+.peek{position:fixed;z-index:15;left:0;top:0;width:260px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--ease)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;border-radius:3px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.peek .stat{width:100%}
+
+.jobs .r{cursor:default;grid-template-columns:4rem minmax(0,1.3fr) minmax(0,2.2fr)}
+.jobs .r:hover{background:var(--ink);color:var(--paper);padding-left:18px}
+.jobs .r p{margin:0;font-size:16px}
+.jobs .badge{display:inline-block;background:var(--sun);color:var(--ink);border-radius:3px;padding:2px 7px;margin-left:8px;font-size:10px;vertical-align:middle}
+
+/* ---------- stage (yellow band) ---------- */
+.band{background:var(--sun)}
+.stage-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(40px,8vh,90px)}
+.stage-top p{margin:0;font-size:clamp(19px,1.6vw,24px);line-height:1.3;max-width:34rem}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:clamp(40px,8vh,90px)}
+.nums div{padding:16px 10px 0;border-right:1px solid var(--ink)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-weight:850;font-stretch:76%;font-size:clamp(54px,8vw,130px);line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.awards .r{cursor:default;grid-template-columns:4rem minmax(0,1.5fr) minmax(0,1.8fr) minmax(0,1fr)}
+.awards .r:hover{background:var(--ink);color:var(--sun);padding-left:18px}
+.awards .r .k{text-align:right}
+
+/* ---------- contact ---------- */
+.end{background:var(--ink);color:var(--paper);padding-top:clamp(90px,16vh,180px);padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.end .big{font-size:clamp(58px,13vw,230px)}
+.end .ln.i1{padding-left:18vw}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(36px,6vh,64px)}
+.mail .addr{font-size:clamp(22px,3vw,44px);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid currentColor;user-select:all}
+.mail .addr:hover{color:var(--sun)}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(60px,12vh,120px);border-top:1px solid rgba(235,234,226,.25);padding-top:20px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--sun)}
+.foot p{margin:0;color:#a9aaa1;font-size:13px;line-height:1.5}
+
+/* ---------- scramble ---------- */
+[data-scr]{font-variant-ligatures:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .about,.stage-top{grid-template-columns:1fr}
+  .about .cta{grid-column:1}
+  .step,.step:nth-child(even){grid-template-columns:1fr}
+  .step:nth-child(even) .txt{order:0}
+  .reel-frame{cursor:auto}
+  .reel-play{display:inline-flex;position:absolute;right:12px;top:12px}
+  .row>button{grid-template-columns:2rem minmax(0,1fr) 3.2rem;row-gap:4px}
+  .row>button .ctx,.row>button .tools{grid-column:2}
+  .row>button .yr{grid-row:1;grid-column:3}
+  .det .in{grid-template-columns:1fr;padding-left:10px}
+  .det .in>span{display:none}
+  .jobs .r,.awards .r{grid-template-columns:3.2rem minmax(0,1fr);row-gap:4px}
+  .jobs .r p,.awards .r .k,.awards .r .ev{grid-column:2;text-align:left}
+  .foot{grid-template-columns:1fr 1fr}
+  .peek{display:none}
+}
+@media (max-width:560px){
+  .big .ln.i1{padding-left:6vw}.big .ln.i2{padding-left:14vw}
+  .skills{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .micro .l span:nth-child(n+3){display:none}
+  .nums b{font-size:clamp(40px,12vw,60px)}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script>
+  (function(){var d=document.documentElement;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('calm');
+    try{if(sessionStorage.getItem('qf-seen'))d.classList.add('seen');sessionStorage.setItem('qf-seen','1')}catch(e){}
+  })();
+</script>
+
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="Qi Feng, home">QF<sup>©</sup></a>
+  <span class="mono">About</span>
+</header>
+
+<button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="pop"><i></i><i></i></button>
+<nav class="pop" id="pop" aria-label="Menu">
+  <a href="index.html" data-go="Qi Feng" data-scr>Home</a>
+  <a href="works.html" data-go="Work" data-scr>Work</a>
+  <a href="#process" data-scr>Process</a>
+  <a href="#stage" data-scr>Stage</a>
+  <a href="nanjing.html" data-go="3D Nanjing" data-thumb="assets/zijin-relief.webp" data-scr>3D Nanjing</a>
+  <a href="#contact" class="hot" data-scr>Let’s talk</a>
+  <span class="sub mono"><a href="Qi_Feng_CV.pdf" style="font-size:11px;padding:0">CV ↗</a></span>
+</nav>
+
+<div class="micro mono">
+  <div class="l"><span>© 2026</span><span>冯麒</span><span>London <b id="clock">--:--</b></span></div>
+  <div class="r"><a href="https://github.com/felixpete69">GitHub</a><a href="mailto:felixpetefeng@gmail.com">Email</a></div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap" aria-label="Introduction">
+    <div class="hbg" aria-hidden="true"><video id="hbg" src="assets/video/city-night.mp4" muted loop playsinline preload="auto"></video></div>
+    <div class="meta mono">
+      <div><span data-scr>(Portfolio *)</span><span class="ghost" data-scr>GIS · Terrain · 3D print</span></div>
+      <div class="coords"><span data-scr>32°03′N 118°47′E</span><span class="ghost" data-scr>51°31′N 0°08′W</span></div>
+    </div>
+    <h1 class="big" aria-label="Geographic data becomes terrain you can hold.">
+      <span class="ln" aria-hidden="true"><span class="sym">⤷</span><span data-scr>Geographic</span></span>
+      <span class="ln i1" aria-hidden="true"><span data-scr>Data</span><span class="it">becomes</span><span class="sym">✦</span></span>
+      <span class="ln i2" aria-hidden="true"><span data-scr>Terrain</span></span>
+      <span class="ln" aria-hidden="true"><span class="it">you can</span><span data-scr>Hold(.)</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p>I’m Qi Feng <span class="zh">冯麒</span>. I turn elevation, imagery and street data into maps people read and models people hold. MSc Urban Spatial Science, UCL.</p>
+      <a class="btn" href="#reel"><span data-scr>Play reel</span><span class="arr">↓</span></a>
+    </div>
+  </section>
+
+  <!-- REEL -->
+  <section class="reel wrap" id="reel" aria-label="Reel">
+    <div class="reel-frame" id="reelFrame">
+      <video id="reelVid" src="assets/video/city-night.mp4" muted loop playsinline autoplay preload="auto" aria-label="Aerial time-lapse of city lights at night"></video>
+      <div class="reel-cap mono"><span>Cities after dark</span><span>Footage: Pexels</span></div>
+      <button class="btn reel-play mono" id="reelBtn" aria-label="Pause reel">Pause</button>
+    </div>
+  </section>
+  <div class="chip mono" id="chip" aria-hidden="true"><i></i><span id="chipT">Pause reel</span></div>
+
+  <!-- ABOUT -->
+  <section class="sec wrap" id="about" aria-labelledby="aboutH">
+    <div class="lab mono"><span data-scr id="aboutH">About</span><span class="ghost" data-scr>Who I am</span></div>
+    <div class="about">
+      <p class="state" id="state">Qi Feng© is a GIS analyst and terrain modeller. I clean the data, test the pattern, then draw it as a map or build it as a model, <em>from a census tract in San Francisco to the hills around Nanjing.</em></p>
+      <div class="skills">
+        <div><div class="lab mono"><span>Spatial analysis</span><span class="ghost" data-scr>Patterns</span></div>
+          <ul><li>Moran’s I &amp; LISA</li><li>DBSCAN clustering</li><li>Census &amp; choropleth mapping</li><li>Climate trend grids</li></ul></div>
+        <div><div class="lab mono"><span>Terrain &amp; 3D</span><span class="ghost" data-scr>Objects</span></div>
+          <ul><li>DEM processing</li><li>Blender relief rendering</li><li>Mesh repair</li><li>3D printing</li></ul></div>
+        <div><div class="lab mono"><span>Cartography</span><span class="ghost" data-scr>Sheets</span></div>
+          <ul><li>Thematic maps</li><li>Wall &amp; campus maps</li><li>Satellite interpretation</li><li>1:5,000 terrain data</li></ul></div>
+        <div><div class="lab mono"><span>Tools</span><span class="ghost" data-scr>Stack</span></div>
+          <ul><li>ArcGIS Pro · QGIS</li><li>R (sf, spdep, tmap)</li><li>Python · SQL · MATLAB</li><li>PowerPoint · Excel · Blender</li></ul></div>
+      </div>
+      <div class="cta"><a class="btn" href="nanjing.html" data-thumb="assets/zijin-relief.webp">Fly through Nanjing in 3D <span class="arr">→</span></a><a class="btn ink" href="Qi_Feng_CV.pdf">Read CV <span class="arr">↗</span></a></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec wrap" id="process" aria-labelledby="procH">
+    <div class="lab mono"><span data-scr>Dissertation</span><span class="ghost" data-scr>Nanjing, 2026</span></div>
+    <h2 class="head" id="procH"><span data-scr>Nanjing</span><span class="it">in four layers</span></h2>
+    <div class="steps">
+      <article class="step">
+        <div class="txt">
+          <p class="n">01</p>
+          <h3>It starts as <em>elevation</em></h3>
+          <p>Nanjing, built from the elevation model I prepared for my dissertation and projected to UTM zone 50N. Terrain height is exaggerated so the Zijin and Laoshan ridges read at city scale.</p>
+          <p class="tools mono">DEM · UTM 50N · ArcGIS Pro</p>
+        </div>
+        <figure class="media" data-par>
+          <div class="main"><video src="assets/video/terrain.mp4" muted loop playsinline preload="metadata" data-auto aria-label="Aerial footage of a hilly landscape"></video></div>
+          <div class="card"><img src="assets/nanjing/nanjing-topography.jpg" alt="Shaded relief of Nanjing's topography" loading="lazy"></div>
+          <figcaption class="mono">Relief render, Nanjing</figcaption>
+        </figure>
+      </article>
+      <article class="step">
+        <div class="txt">
+          <p class="n">02</p>
+          <h3>Then the <em>imagery</em> has to fit</h3>
+          <p>Satellite imagery is draped over the same ground. Nothing lines up until projections and raster extents match.</p>
+          <p class="tools mono">Raster alignment · Blender</p>
+        </div>
+        <figure class="media" data-par>
+          <div class="main"><video src="assets/video/earth.mp4" muted loop playsinline preload="metadata" data-auto aria-label="The Earth seen from orbit"></video></div>
+          <div class="card"><img src="assets/nanjing/nanjing-relief.jpg" alt="Nanjing map with satellite imagery draped on relief" loading="lazy"></div>
+          <figcaption class="mono">Nanjing, Jiangsu, 2024</figcaption>
+        </figure>
+      </article>
+      <article class="step">
+        <div class="txt">
+          <p class="n">03</p>
+          <h3>After dark, the <em>roads</em> appear</h3>
+          <p>The OpenStreetMap road layer I used for the city model, drawn from the centre outwards, then set against the river and canals.</p>
+          <p class="tools mono">OpenStreetMap · QGIS</p>
+        </div>
+        <figure class="media" data-par>
+          <div class="main"><img src="assets/nanjing/urban-imagery.jpg" alt="Central Nanjing buildings and roads over imagery" loading="lazy"></div>
+          <div class="card"><img src="assets/nanjing/urban-artistic.jpg" alt="Central Nanjing drawn as a blue and white street map" loading="lazy"></div>
+          <figcaption class="mono">Central Nanjing, two styles</figcaption>
+        </figure>
+      </article>
+      <article class="step">
+        <div class="txt">
+          <p class="n">04</p>
+          <h3>Then it becomes an <em>object</em></h3>
+          <p>Printing needed a different model: smoother terrain, a repaired mesh and added thickness. Fine detail was the cost.</p>
+          <p class="tools mono">Mesh repair · FDM print</p>
+        </div>
+        <figure class="media" data-par>
+          <div class="main"><video src="assets/video/printer.mp4" muted loop playsinline preload="metadata" data-auto aria-label="A 3D printer laying down filament"></video></div>
+          <div class="card"><img src="assets/nanjing/printed-buildings.jpg" alt="White 3D-printed model of central Nanjing's buildings" loading="lazy"></div>
+          <figcaption class="mono">Printed city blocks</figcaption>
+        </figure>
+      </article>
+    </div>
+    <div class="london">
+      <p>Now studying in London: MSc Urban Spatial Science at UCL. The 3D tour ends on London at the same scale as Nanjing.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="nanjing.html" data-thumb="assets/zijin-relief.webp">Open the 3D tour <span class="arr">→</span></a><a class="btn ink" href="Qi_Feng_Nanjing_Case_Study.pdf">Case study PDF <span class="arr">↗</span></a></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec wrap" id="work" aria-labelledby="workH">
+    <h2 class="head" id="workH"><span data-scr>Work</span><span class="it">selected</span><span class="it" style="font-size:.5em">(08)</span></h2>
+    <div class="rows" id="workRows"></div>
+  </section>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+
+  <!-- EXPERIENCE -->
+  <section class="sec wrap" id="experience" aria-labelledby="expH">
+    <h2 class="head" id="expH"><span data-scr>Experience</span><span class="it">so far</span></h2>
+    <div class="rows jobs">
+      <div class="row"><div class="r"><span class="mono">2025</span><span class="t">Nanjing Big Data Group</span><p>Built a public site for finding and navigating to free healthcare, from scraped and cleaned location data.</p></div></div>
+      <div class="row"><div class="r"><span class="mono">2024</span><span class="t">Turenscape, Beijing</span><p>Land-use analysis and ecological sensitivity maps for Yueyang’s green-space plan.</p></div></div>
+      <div class="row"><div class="r"><span class="mono">2024</span><span class="t">Zhongshui Northeast Survey<span class="badge mono">Outstanding intern</span></span><p>Satellite interpretation, terrain data for 1:5,000 mapping and hydrological maps.</p></div></div>
+      <div class="row"><div class="r"><span class="mono">2024</span><span class="t">Lushan fieldwork</span><p>Led the trip and the report, with 100+ soil and hydrology records.</p></div></div>
+      <div class="row"><div class="r"><span class="mono">2022</span><span class="t">Linggan Media</span><p>PPT designer. Designed slide layouts and animation on my own; many decks went to clients as delivered.</p></div></div>
+      <div class="row"><div class="r"><span class="mono">Res.</span><span class="t">Hegang spatial planning</span><p>DBSCAN density analysis, thematic maps and a report chapter on regional coordination.</p></div></div>
+    </div>
+  </section>
+
+  <!-- STAGE -->
+  <section class="band" id="stage" aria-labelledby="stageH">
+    <div class="sec wrap">
+      <div class="stage-top">
+        <h2 class="head" id="stageH" style="margin:0"><span data-scr>Stage</span><span class="it">&amp; awards</span></h2>
+        <p>For two years I led the Language Arts Troupe at NUIST, performing recitation and spoken word, then also served as Vice Chair of the whole Student Arts Troupe.</p>
+      </div>
+      <div class="nums">
+        <div><b data-count="150">150</b><span class="mono">+ members coordinated</span></div>
+        <div><b data-count="5">5</b><span class="mono">University events hosted</span></div>
+        <div><b data-count="30000">30,000</b><span class="mono">+ attendances in total</span></div>
+      </div>
+      <div class="lab mono"><span>Awards</span><span class="ghost" data-scr>Recognition</span></div>
+      <div class="rows awards">
+        <div class="row"><div class="r"><span class="mono">2023</span><span class="t">First Prize</span><span class="ev">7th Jiangsu College Student Arts Festival</span><span class="k mono">Group recitation</span></div></div>
+        <div class="row"><div class="r"><span class="mono">—</span><span class="t">National Second Prize</span><span class="ev">China Internet Culture and Art Festival</span><span class="k mono">Recitation</span></div></div>
+        <div class="row"><div class="r"><span class="mono">2024</span><span class="t">Outstanding Intern</span><span class="ev">Zhongshui Northeast Survey</span><span class="k mono">Mapping</span></div></div>
+        <div class="row"><div class="r"><span class="mono">4 yrs</span><span class="t">Deputy class monitor</span><span class="ev">Also vice president of the archery club</span><span class="k mono">NUIST</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="end wrap" id="contact" aria-labelledby="endH">
+    <div class="lab mono"><span data-scr>Get in touch</span><span class="ghost" style="color:#a9aaa1" data-scr>London, UK</span></div>
+    <h2 class="big" id="endH" aria-label="Let's make a map.">
+      <span class="ln" aria-hidden="true"><span data-scr>Let’s make</span></span>
+      <span class="ln i1" aria-hidden="true"><span class="it">a</span><span data-scr>Map.</span><span class="sym">✽</span></span>
+    </h2>
+    <div class="mail">
+      <a class="addr" href="mailto:felixpetefeng@gmail.com">felixpetefeng@gmail.com</a>
+      <button class="btn mono" id="copy">Copy email</button>
+    </div>
+    <div class="foot">
+      <ul class="mono"><li><a href="https://github.com/felixpete69">GitHub ↗</a></li><li><a href="Qi_Feng_CV.pdf">CV ↗</a></li><li><a href="Qi_Feng_Nanjing_Case_Study.pdf">Nanjing case study ↗</a></li><li><a href="nanjing.html" data-thumb="assets/zijin-relief.webp">3D tour →</a></li></ul>
+      <p>Elevation, boundary and imagery from my undergraduate dissertation. Roads, water and place names © OpenStreetMap contributors. Terrain height is exaggerated.</p>
+      <p>Stock footage from Pexels (city lights, landscape, Earth, 3D printer), used under the Pexels licence. Type: Archivo, Source Serif 4, IBM Plex Mono.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var D=document,H=D.documentElement,calm=H.classList.contains('calm');
+  var $=function(s,c){return (c||D).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))};
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ---------- scramble text ---------- */
+  var GLYPH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#+';
+  function scramble(el){
+    if(calm)return;
+    var final=el.dataset.txt||(el.dataset.txt=el.textContent),n=final.length,start=performance.now(),dur=380+n*28;
+    el.style.minWidth=el.offsetWidth?'':'';
+    (function step(t){
+      var p=Math.min(1,(t-start)/dur),out='';
+      for(var i=0;i<n;i++){
+        var c=final[i];
+        if(c===' '||p*1.25>(i/n)+0.25){out+=c}else{out+=GLYPH[(Math.random()*GLYPH.length)|0]}
+      }
+      el.textContent=p<1?out:final;
+      if(p<1)requestAnimationFrame(step);
+    })(start);
+  }
+  var scrIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);scrIO.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  function armScramble(){ $$('[data-scr]').forEach(function(el){scrIO.observe(el)}); }
+  if(fine){ $$('.btn [data-scr]').forEach(function(el){ var t=el.querySelector('[data-scr]')||el; el.addEventListener('mouseenter',function(){scramble(t)}); }); }
+
+  /* ---------- start ---------- */
+  armScramble();
+
+  /* ---------- menu ---------- */
+  var mb=$('#mbtn'),pop=$('#pop');
+  function setMenu(on){pop.classList.toggle('on',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Close menu':'Open menu');
+    if(on){$$('a[data-scr]',pop).forEach(function(a,i){setTimeout(function(){scramble(a)},i*60)})}}
+  mb.addEventListener('click',function(){setMenu(!pop.classList.contains('on'))});
+  $$('a',pop).forEach(function(a){a.addEventListener('click',function(){setMenu(false)});a.addEventListener('mouseenter',function(){scramble(a)})});
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on')){setMenu(false);mb.focus()}});
+  D.addEventListener('click',function(e){if(pop.classList.contains('on')&&!pop.contains(e.target)&&!mb.contains(e.target))setMenu(false)});
+
+  /* ---------- London clock ---------- */
+  var clock=$('#clock');
+  function tickClock(){try{clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}}
+  tickClock();setInterval(tickClock,20000);
+
+  /* ---------- hero background film: fades in, plays only while the hero is on screen ---------- */
+  var hbg=$('#hbg');
+  if(hbg){
+    function hOn(){hbg.classList.add('on')}
+    if(calm){hbg.addEventListener('loadeddata',hOn,{once:true})}
+    else{
+      hbg.addEventListener('playing',hOn,{once:true});
+      var hp=hbg.play();hp&&hp.catch(function(){hbg.addEventListener('loadeddata',hOn,{once:true})});
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!D.hidden){var p=hbg.play();p&&p.catch(function(){hOn()})}else hbg.pause()})},{threshold:0}).observe(hbg.parentNode);
+    }
+  }
+
+  /* ---------- videos: play only when visible ---------- */
+  var vids=$$('video[data-auto]').concat([$('#reelVid')]);
+  if(calm){ vids.forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true}); }
+  else{
+    var vIO=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target; if(v.dataset.user==='paused')return;
+      if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else v.pause();
+    })},{threshold:.15});
+    vids.forEach(function(v){vIO.observe(v)});
+  }
+
+  /* ---------- reel: pause/play + cursor chip ---------- */
+  var frame=$('#reelFrame'),rv=$('#reelVid'),chip=$('#chip'),chipT=$('#chipT'),rbtn=$('#reelBtn');
+  function toggleReel(){
+    if(rv.paused){rv.dataset.user='';rv.play().catch(function(){});}else{rv.dataset.user='paused';rv.pause();}
+    var label=rv.paused?'Play reel':'Pause reel'; chipT.textContent=label; rbtn.textContent=rv.paused?'Play':'Pause'; rbtn.setAttribute('aria-label',label);
+  }
+  frame.addEventListener('click',toggleReel);
+  if(fine){
+    frame.addEventListener('mouseenter',function(){chip.classList.add('on')});
+    frame.addEventListener('mouseleave',function(){chip.classList.remove('on')});
+  }
+
+  /* ---------- statement words ---------- */
+  var state=$('#state'),words=[];
+  (function split(node){
+    $$('*',node).length;
+    Array.prototype.slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        var f=D.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(w){
+          if(!w)return; if(/^\s+$/.test(w)){f.appendChild(D.createTextNode(w));return}
+          var s=D.createElement('span');s.className='w';s.textContent=w;f.appendChild(s);words.push(s);
+        });
+        node.replaceChild(f,c);
+      }else if(c.nodeType===1){split(c)}
+    });
+  })(state);
+
+  /* ---------- count-up ---------- */
+  var cIO=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return; cIO.unobserve(e.target);
+    var el=e.target,to=+el.dataset.count,t0=performance.now(),fmt=new Intl.NumberFormat('en-GB');
+    if(calm){el.textContent=fmt.format(to);return}
+    (function s(t){var p=Math.min(1,(t-t0)/1400),k=1-Math.pow(1-p,3);el.textContent=fmt.format(Math.round(to*k));if(p<1)requestAnimationFrame(s)})(t0);
+  })},{threshold:.6});
+  $$('[data-count]').forEach(function(el){cIO.observe(el)});
+
+  /* ---------- scroll-linked: reel growth, statement, parallax ---------- */
+  var pars=$$('[data-par]'),vh=innerHeight,ticking=false;
+  addEventListener('resize',function(){vh=innerHeight;onScroll()});
+  function clamp(x){return x<0?0:x>1?1:x}
+  function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(frameUpdate)} }
+  function frameUpdate(){
+    ticking=false; if(calm)return;
+    var r=frame.getBoundingClientRect(), p=clamp((vh-r.top)/(vh*0.95));
+    var e=1-Math.pow(1-p,2), wide=innerWidth>900;
+    frame.style.setProperty('--w',(wide?62+38*e:100)+'%');
+    frame.style.setProperty('--z',(1.12-0.12*e).toFixed(3));
+    frame.style.setProperty('--r',(4-4*e).toFixed(1)+'px');
+    var sr=state.getBoundingClientRect(), sp=clamp((vh*0.85-sr.top)/(sr.height+vh*0.35)), n=words.length;
+    for(var i=0;i<n;i++){ var w=clamp(sp*n*1.15-i); words[i].style.setProperty('--o',(0.16+0.84*w).toFixed(2)); }
+    for(var j=0;j<pars.length;j++){
+      var b=pars[j].getBoundingClientRect(); if(b.bottom<-200||b.top>vh+200)continue;
+      var c=((b.top+b.height/2)-vh/2)/vh;
+      pars[j].querySelector('.main>*').style.setProperty('--py',(-8-c*40).toFixed(1)+'px');
+      pars[j].querySelector('.card').style.setProperty('--cy',(c*70).toFixed(1)+'px');
+    }
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* ---------- cursor followers (chip + work peek) ---------- */
+  var peek=$('#peek'),mx=0,my=0,cx=0,cy=0,px=0,py=0,running=false;
+  if(fine){
+    addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(!running){running=true;requestAnimationFrame(follow)}},{passive:true});
+  }
+  function follow(){
+    cx+=(mx-cx)*.22;cy+=(my-cy)*.22;px+=(mx-px)*.12;py+=(my-py)*.12;
+    chip.style.left=cx+'px';chip.style.top=cy+'px';
+    peek.style.left=Math.min(px+150,innerWidth-140)+'px';peek.style.top=py+'px';
+    if(Math.abs(mx-cx)+Math.abs(my-cy)+Math.abs(mx-px)+Math.abs(my-py)>.5)requestAnimationFrame(follow);else running=false;
+  }
+
+  /* ---------- work index ---------- */
+  var WORK=[
+    {t:'Graffiti in San Francisco',ctx:'UCL practice',yr:'2026',tools:'R, sf, spdep, tmap, Jupyter',stat:['0.71',"Global Moran’s I"],
+     d:['92,490 reports from 2023, mapped by census tract and tested for clustering.','Graffiti is strongly clustered. The busiest tenth of tracts hold 45% of all reports. Density rises with population density, renting and degree holders, while income and poverty are not significant once those are controlled for.'],note:'The data count reports, so busy areas may simply report more.'},
+    {t:'Evictions in New York City',ctx:'UCL practice',yr:'2026',tools:'QGIS, R',stat:['99.5%','Jan–Mar 2020'],
+     d:['3,422 executed evictions in 2020, counted by community district and by month.','99.5% fell between January and March, around the time residential evictions were suspended.'],note:'The map shows raw counts, so it does not compare rates between districts.'},
+    {t:'Paid employees in New Zealand',ctx:'UCL',yr:'2026',tools:'R, sf, readxl',stat:['2018','Census year'],
+     d:['2018 census counts of paid employees, joined to territorial authority boundaries and mapped in R.']},
+    {t:'Ten districts of Nanjing',ctx:'Dissertation',yr:'2026',tools:'ArcGIS Pro, Blender',img:'assets/nanjing/xuanwu.jpg',alt:'Relief map of Xuanwu district, Nanjing',
+     d:['One relief map for each of ten districts, from elevation and satellite imagery to a lit Blender render.']},
+    {t:'Central Nanjing in blocks',ctx:'Dissertation',yr:'2026',tools:'QGIS, Blender, OpenStreetMap',img:'assets/nanjing/printed-buildings.jpg',alt:'3D-printed blocks of central Nanjing',
+     d:['Building footprints extruded into a simplified city model, then rebuilt as a solid for 3D printing.'],note:'Heights are generalised where the source data had gaps.'},
+    {t:'Heatwaves in London',ctx:'Research brief',yr:'2026',tools:'Met Office and KNMI records, Excel',stat:['+0.037 °C','per year since 1960'],
+     d:['A policy brief on rising summer heat and older people in London.']},
+    {t:'Temperature in Jiangsu',ctx:'Climate practical',yr:'2026',tools:'MATLAB, ArcGIS Pro',stat:['2011–20','Gridded record'],
+     d:['Gridded climate data for 2011 to 2020, cropped to Jiangsu and mapped with the local trend at each grid point.'],note:'Ten years is too short to describe the long-term climate.'},
+    {t:'NUIST campus map',ctx:'Cartography',yr:'—',tools:'ArcGIS',stat:['Wall','& digital map'],
+     d:['Campus buildings, roads, bus stops and facilities, digitised and numbered for a wall map and a digital version.']}
+  ];
+  var SLUGS=["graffiti-sf","evictions-nyc","employees-nz","ten-districts","central-nanjing","heatwaves-london","temperature-jiangsu","nuist-campus"];
+  var rows=$('#workRows');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  WORK.forEach(function(w,i){
+    var id='w'+i, row=D.createElement('div'); row.className='row';
+    var media=w.img?'<img src="'+w.img+'" alt="'+esc(w.alt)+'" loading="lazy">':'<div class="stat"><b>'+esc(w.stat[0])+'</b><span class="mono">'+esc(w.stat[1])+'</span></div>';
+    row.innerHTML='<button aria-expanded="false" aria-controls="'+id+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+esc(w.t)+'</span><span class="ctx mono">'+esc(w.ctx)+'</span><span class="tools mono">'+esc(w.tools)+'</span><span class="yr mono">'+esc(w.yr)+'</span></button>'+
+      '<div class="det" id="'+id+'"><div><div class="in"><span></span><div>'+w.d.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(w.note?'<p class="note">'+esc(w.note)+'</p>':'')+'<p><a class="btn" href="project.html?p='+SLUGS[i]+'" data-go="'+esc(w.t)+'">Open project <span class="arr">→</span></a></p></div><div>'+media+'</div></div></div></div>';
+    var b=row.firstChild;
+    b.addEventListener('click',function(){var on=!row.classList.contains('open');row.classList.toggle('open',on);b.setAttribute('aria-expanded',on);peek.classList.remove('on')});
+    if(fine){
+      b.addEventListener('mouseenter',function(){ if(row.classList.contains('open'))return; peek.innerHTML=w.img?'<img src="'+w.img+'" alt="">':'<div class="stat"><b>'+esc(w.stat[0])+'</b><span class="mono">'+esc(w.stat[1])+'</span></div>'; peek.classList.add('on'); });
+      b.addEventListener('mouseleave',function(){peek.classList.remove('on')});
+    }
+    rows.appendChild(row);
+  });
+
+  function openFromHash(){var m=/^#w(\d)$/.exec(location.hash);if(!m)return;var r=$$('#workRows .row')[+m[1]];if(!r)return;
+    r.classList.add('open');r.firstChild.setAttribute('aria-expanded','true');setTimeout(function(){r.scrollIntoView({block:'center'})},60)}
+  openFromHash(); addEventListener('hashchange',openFromHash);
+
+  /* ---------- copy email ---------- */
+  var copy=$('#copy');
+  copy.addEventListener('click',function(){
+    var addr='felixpetefeng@gmail.com';
+    function done(t){copy.textContent=t;setTimeout(function(){copy.textContent='Copy email'},1800)}
+    if(navigator.clipboard){navigator.clipboard.writeText(addr).then(function(){done('Copied')},function(){sel()})}else sel();
+    function sel(){var r=D.createRange();r.selectNodeContents($('.addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, press ⌘C')}
+  });
+})();
+</script>
+<script src="assets/transition.js"></script>
+</body>
+</html>
